@@ -19,6 +19,8 @@ Muchas asesorías combinan hojas de cálculo, agendas y correo. Así es difícil
 - **Calendario de citas** interactivo.
 - **Estadísticas** de patrimonio, clientes y perfiles de riesgo por sucursal.
 
+![Panel de estadísticas de Affluens](docs/estadisticas.png)
+
 ## Análisis de datos con SQL
 
 El panel de estadísticas se calcula con consultas a MySQL. Por ejemplo, el patrimonio medio y el número de clientes por sucursal:
@@ -53,7 +55,7 @@ Se usa `LEFT JOIN` para que también aparezcan las sucursales que aún no tienen
 5. Para probar los correos de activación hace falta un servidor SMTP local en el puerto 1025, como [Mailpit](https://mailpit.axllent.org/).
 6. Abrir `http://localhost/<carpeta-del-proyecto>/index.php`.
 
-Las cuentas de ejemplo son solo para uso local.
+El administrador inicial es `super` / `super`. Las cuentas de ejemplo de `insertStats.sql` usan la contraseña `password`. Son solo para uso local.
 
 ## Documentación
 
