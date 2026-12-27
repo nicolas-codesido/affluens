@@ -1,6 +1,11 @@
 <?php
-
+session_start();
 require_once '../includes/database.php';
+require_once '../includes/auth.php';
+
+validar_rol(['super'], $pdo);
+
+header('Content-Type: application/json');
 
 $consulta = "SELECT sucursal_id FROM usuarios WHERE rol = 'manager' AND sucursal_id IS NOT NULL";
 

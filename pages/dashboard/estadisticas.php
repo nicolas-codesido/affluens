@@ -3,6 +3,8 @@ session_start();
 require_once '../../includes/database.php';
 require_once '../../includes/auth.php';
 
+validar_rol(['super'], $pdo);
+
 $datos_graficos = array();
 
 try {

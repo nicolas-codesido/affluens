@@ -269,12 +269,15 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    contenedor.innerHTML = clientes
-      .map(
-        (cliente) =>
-          `<div class="cliente-resultado" data-id="${cliente.id}">${cliente.nombre}</div>`
-      )
-      .join("");
+    // textContent en lugar de innerHTML: el nombre se muestra como texto y no se ejecuta como HTML
+    contenedor.innerHTML = "";
+    clientes.forEach((cliente) => {
+      const resultado = document.createElement("div");
+      resultado.className = "cliente-resultado";
+      resultado.dataset.id = cliente.id;
+      resultado.textContent = cliente.nombre;
+      contenedor.appendChild(resultado);
+    });
 
     contenedor.querySelectorAll(".cliente-resultado").forEach((item) => {
       item.addEventListener("click", function () {

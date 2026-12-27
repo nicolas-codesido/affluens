@@ -14,6 +14,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $usuarios = $sentencia->fetch(PDO::FETCH_ASSOC);
 
         if ($usuarios && password_verify($contraseña, $usuarios['contraseña'])) {
+            // Nueva id de sesión al entrar, para evitar la fijación de sesión
+            session_regenerate_id(true);
             $_SESSION['usuario'] = $usuario;
             $_SESSION['rol'] = $usuarios['rol'];
             $pagina_destino = $usuarios['rol'];

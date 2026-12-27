@@ -1,6 +1,6 @@
 -- ============================================
 -- USUARIOS (IDs desde 10)
--- Contraseña para todos: "password123"
+-- Contraseña para todos: "password"
 -- ============================================
 INSERT INTO
     usuarios (
