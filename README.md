@@ -4,10 +4,6 @@ Aplicación web para que una asesoría financiera con varias sucursales gestione
 
 Proyecto final del ciclo de Desarrollo de Aplicaciones Web (DAW).
 
-[![Demostración de Affluens](https://img.youtube.com/vi/rj3bEmc5n8c/0.jpg)](https://www.youtube.com/watch?v=rj3bEmc5n8c)
-
-*Pulsa en la imagen para ver la demostración en vídeo.*
-
 ## Problema
 
 Muchas asesorías combinan hojas de cálculo, agendas y correo. Así es difícil coordinar a los asesores y comparar sucursales.
