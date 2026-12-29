@@ -45,14 +45,14 @@ Se usa `LEFT JOIN` para que también aparezcan las sucursales que aún no tienen
 ## Instalación
 
 1. Clonar el repositorio dentro de `htdocs/` (XAMPP) y arrancar Apache y MySQL.
-2. Importar `database.sql` desde phpMyAdmin. Para tener datos de ejemplo, importar después `insertStats.sql`.
+2. Importar `database/01_estructura.sql` desde phpMyAdmin. Para tener datos de ejemplo, importar después `database/02_datos_ejemplo.sql`.
 3. Revisar la conexión en `includes/database.php`.
 4. Descargar [PHPMailer](https://github.com/PHPMailer/PHPMailer) y copiar `PHPMailer.php`, `SMTP.php` y `Exception.php` (carpeta `src/`) en `vendor/phpmailer/`. No está incluido en el repositorio.
 5. Para probar los correos de activación hace falta un servidor SMTP local en el puerto 1025, como [Mailpit](https://mailpit.axllent.org/).
 6. Abrir `http://localhost/<carpeta-del-proyecto>/index.php`.
 
-El administrador inicial es `super` / `super`. Las cuentas de ejemplo de `insertStats.sql` usan la contraseña `password`. Son solo para uso local.
+El administrador inicial es `super` / `super`. Las cuentas de ejemplo de `database/02_datos_ejemplo.sql` usan la contraseña `password`. Son solo para uso local.
 
 ## Documentación
 
-La memoria completa, con diagramas y manual de usuario, está en [ProyectoAffluens.pdf](ProyectoAffluens.pdf).
+La memoria completa, con diagramas y manual de usuario, está en [docs/memoria.pdf](docs/memoria.pdf).

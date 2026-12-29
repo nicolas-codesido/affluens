@@ -54,7 +54,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </header>
     <main>
         <form method="POST">
-            <img src="logo.jpg" alt="Affluens Logo" class="logo-form">
+            <img src="assets/img/logo.jpg" alt="Affluens Logo" class="logo-form">
             <h2>Inicio de sesión</h2>
             <input type="text" name="usuario" placeholder="Usuario">
             <div class="inputContenedor">
