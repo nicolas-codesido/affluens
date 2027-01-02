@@ -1,8 +1,8 @@
 # Affluens
 
-Aplicación web para que una asesoría financiera con varias sucursales gestione usuarios, clientes y citas, y compare sus resultados en un panel de estadísticas.
+¿Cómo puede una asesoría financiera coordinar las citas y comparar sus sucursales? Desarrollé esta aplicación web como proyecto final del ciclo de Desarrollo de Aplicaciones Web (DAW).
 
-Proyecto final del ciclo de Desarrollo de Aplicaciones Web (DAW).
+**[Ver el panel de estadísticas](docs/estadisticas.png) · [Leer la memoria](docs/memoria.pdf)**
 
 ## Problema
 
@@ -42,7 +42,7 @@ Se usa `LEFT JOIN` para que también aparezcan las sucursales que aún no tienen
 - HTML5 y CSS3
 - PHPMailer
 
-## Instalación
+## Ejecutar en local
 
 1. Clonar el repositorio dentro de `htdocs/` (XAMPP) y arrancar Apache y MySQL.
 2. Importar `database/01_estructura.sql` desde phpMyAdmin. Para tener datos de ejemplo, importar después `database/02_datos_ejemplo.sql`.
