@@ -72,8 +72,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Affluens - manager</title>
     <link rel="stylesheet" href="../../assets/css/reset.css" />
     <link rel="stylesheet" href="../../assets/css/styles.css" />
-    <script src="../../assets/js/libs/jquery.js"></script>
-    <script src="../../assets/js/dashboard/manager.js"></script>
 </head>
 
 <body>
@@ -85,9 +83,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <main>
         <h2>Crear asesor</h2>
         <form method="POST">
-            <input type="text" name="usuario" placeholder="Nombre">
+            <input type="text" name="usuario" required pattern=".*\S.*" placeholder="Nombre">
             <select name="especialidad" required>
-                <option disabled selected>Especialidad</option>
+                <option value="" disabled selected>Especialidad</option>
                 <option value="General">General</option>
                 <option value="Fondos">Fondos</option>
                 <option value="Créditos">Créditos</option>
@@ -99,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <?php echo $mensaje; ?>
                 <?php endif; ?>
             </i>
-            <button id="crearAsesor" type="button">CREAR</button>
+            <button id="crearAsesor" type="submit">CREAR</button>
         </form>
     </main>
 

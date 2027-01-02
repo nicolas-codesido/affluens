@@ -55,6 +55,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+$sucursales = [];
+try {
+    $sucursales = $pdo->query(
+        "SELECT s.id, s.nombre
+         FROM sucursales AS s
+         WHERE NOT EXISTS (
+             SELECT 1 FROM usuarios AS u
+             WHERE u.sucursal_id = s.id AND u.rol = 'manager'
+         )
+         ORDER BY s.nombre"
+    )->fetchAll(PDO::FETCH_ASSOC);
+} catch (PDOException $e) {
+    $mensaje = trim($mensaje . ' No se pudieron cargar las sucursales.');
+}
 ?>
 
 <!DOCTYPE html>
@@ -66,8 +80,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Affluens</title>
     <link rel="stylesheet" href="../../assets/css/reset.css" />
     <link rel="stylesheet" href="../../assets/css/styles.css" />
-    <script src="../../assets/js/libs/jquery.js"></script>
-    <script src="../../assets/js/dashboard/super.js"></script>
 </head>
 
 <body>
@@ -79,21 +91,31 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <main>
         <h2>Añadir manager</h2>
         <form method="POST">
-            <input type="text" name="usuario" placeholder="Manager">
-            <select name="especialidad">
-                <option disabled selected>Especialidad</option>
+            <input type="text" name="usuario" required pattern=".*\S.*" placeholder="Manager">
+            <select name="especialidad" required>
+                <option value="" disabled selected>Especialidad</option>
                 <option value="General">General</option>
                 <option value="Fondos">Fondos</option>
                 <option value="Créditos">Créditos</option>
                 <option value="Inversiones">Inversiones</option>
                 <option value="Patrimonial">Patrimonial</option>
             </select>
+            <select name="sucursal" required>
+                <option value="" disabled selected>
+                    <?= $sucursales ? 'Sucursal' : 'Sin sucursales disponibles' ?>
+                </option>
+                <?php foreach ($sucursales as $sucursal): ?>
+                    <option value="<?= (int) $sucursal['id'] ?>">
+                        <?= htmlspecialchars($sucursal['nombre'], ENT_QUOTES, 'UTF-8') ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
             <i class="obligatorio">
                 <?php if (!empty($mensaje)): ?>
                     <?php echo $mensaje; ?>
                 <?php endif; ?>
             </i>
-            <button id="crearCuenta" type="button">CREAR CUENTA</button>
+            <button id="crearCuenta" type="submit"<?= $sucursales ? '' : ' disabled' ?>>CREAR CUENTA</button>
         </form>
     </main>
 </body>

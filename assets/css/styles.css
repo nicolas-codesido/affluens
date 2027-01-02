@@ -169,8 +169,14 @@ select:hover {
   color: black;
 }
 
-select.selected {
+select.selected,
+select:required:valid {
   color: black;
+}
+
+input:user-invalid,
+select:user-invalid {
+  border-color: red;
 }
 
 button {
